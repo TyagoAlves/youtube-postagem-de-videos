@@ -18,7 +18,75 @@ table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px s
 label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #1e293b}label input{width:auto;margin-top:3px}
 a{color:#5eead4}footer{color:#64748b;text-align:center;padding:20px;font-size:13px}
 @media(max-width:560px){h1{font-size:23px}.big{font-size:23px}}
-</style></head>
+</style><style>
+
+/* === Paridade visual (gradiente escuro) & Mobile (44px, formulários em coluna) === */
+html, body {
+  min-height: 100vh;
+}
+body {
+  background-color: #0b1220;
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% -10%, rgba(16, 185, 129, 0.22), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 8%, rgba(20, 184, 166, 0.16), transparent 58%),
+    linear-gradient(165deg, #0b1220 0%, #0f1b2e 55%, #09131c 100%) !important;
+  background-attachment: fixed;
+}
+button, .btn, [role="button"], input[type="submit"], input[type="button"] {
+  min-height: 44px;
+}
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  cursor: pointer;
+  accent-color: #10b981;
+}
+.table-wrap, .table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  form, .form-row, .inline-form, .add-form {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  form input:not([type="checkbox"]):not([type="radio"]),
+  form select,
+  form textarea,
+  form button,
+  .form-row input,
+  .form-row select,
+  .form-row button {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    min-height: 44px !important;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+}
+
+
+/* Quebra de linha correta e hashtags quebrando no mobile */
+pre, .desc, .description, .copy-text, .video-desc, p, .tags, .hashtags {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+</style>
+</head>
 <body><header><h1>Postagem de Vídeos — YouTube</h1><p class="sub">Controle roteiros, vídeos a postar e postados, com título e descrição prontos para copiar.</p></header>
 <main>
 <div class="card" style="margin-bottom:14px"><h3>Texto pronto para copiar (exemplo)</h3>
@@ -44,4 +112,13 @@ function addCard(){const t=newt.value.trim();if(!t)return;cards.push({t:t,d:'',c
 function move(ix,d){cards[ix].col+=d;save();render()}
 function del(ix){cards.splice(ix,1);save();render()}
 render();
-</script></body></html>
+</script><script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("p, div, pre, span, textarea").forEach(function (el) {
+    if (el.children.length === 0 && el.textContent && el.textContent.indexOf("\\n") !== -1) {
+      el.textContent = el.textContent.replace(/\\n/g, "\n");
+    }
+  });
+});
+</script>
+</body></html>
