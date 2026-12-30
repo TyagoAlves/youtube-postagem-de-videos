@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postagem de Vídeos — YouTube</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eef7}
+header{padding:22px 18px 10px;max-width:1100px;margin:auto}h1{margin:0 0 6px;font-size:28px}.sub{color:#9fb0c3;margin:0}
+main{max-width:1100px;margin:auto;padding:14px 18px 40px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:#131c2e;border:1px solid #22314d;border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card h3{margin:0 0 8px}.big{font-size:28px;font-weight:800;color:#5eead4}.muted{color:#9fb0c3;font-size:14px}
+.bar{height:12px;background:#22314d;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#2dd4bf,#38bdf8)}
+button,input,select,textarea{background:#0f172a;color:#e8eef7;border:1px solid #334155;border-radius:10px;padding:10px 12px;font:inherit}
+button{background:#0d9488;border-color:#0d9488;font-weight:700;cursor:pointer}button.ghost{background:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}
+table{width:100%;border-collapse:collapse}td,th{padding:10px;border-bottom:1px solid #22314d;text-align:left}
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;background:#134e4a;color:#5eead4;font-size:12px;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.item{background:#0f172a;border:1px solid #22314d;border-radius:12px;padding:12px;margin:10px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#131c2e;border-color:#334155}.tabs button.on{background:#0d9488}
+label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #1e293b}label input{width:auto;margin-top:3px}
+a{color:#5eead4}footer{color:#64748b;text-align:center;padding:20px;font-size:13px}
+@media(max-width:560px){h1{font-size:23px}.big{font-size:23px}}
+</style></head>
+<body><header><h1>Postagem de Vídeos — YouTube</h1><p class="sub">Controle roteiros, vídeos a postar e postados, com título e descrição prontos para copiar.</p></header>
+<main>
+<div class="card" style="margin-bottom:14px"><h3>Texto pronto para copiar (exemplo)</h3>
+<p id="copytxt">Título de exemplo para o vídeo\nDescrição de exemplo com hashtags #tecnologia #exemplo</p>
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('copytxt').innerText);alert('Copiado!')">Copiar título e descrição</button></div>
+<div class="card"><h3>Novo cartão</h3><div class="row"><input id="newt" placeholder="Título do cartão">
+<button onclick="addCard()">Adicionar</button></div></div>
+<div class="cols" style="margin-top:14px" id="board"></div>
+</main>
+<footer>Projeto de demonstração — todos os dados exibidos são fictícios, apenas para exemplo.</footer>
+<script>
+const KEY='videos-demo-v1';
+let cols=['Roteiros','A postar','Postados'];
+let cards=JSON.parse(localStorage.getItem(KEY)||'null')||[{t:'Como organizei minha mesa (exemplo)',d:'Canal Exemplo Tech',col:1},{t:'Tour pelo setup (exemplo)',d:'Canal Exemplo Tech',col:0},{t:'Primeiro vídeo do canal (exemplo)',d:'Canal Exemplo Tech',col:2}];
+function save(){localStorage.setItem(KEY,JSON.stringify(cards))}
+function render(){board.innerHTML=cols.map((c,ci)=>`<div class="card"><h3>${c}</h3>`+
+ cards.filter(x=>x.col===ci).map(x=>{const ix=cards.indexOf(x);
+  return `<div class="item"><b>${x.t}</b><p class="muted">${x.d||''}</p>
+  <div class="row">${ci>0?`<button class="ghost" onclick="move(${ix},-1)">← Voltar</button>`:''}
+  ${ci<cols.length-1?`<button onclick="move(${ix},1)">Avançar →</button>`:''}
+  <button class="ghost" onclick="del(${ix})">Excluir</button></div></div>`}).join('')+'</div>').join('')}
+function addCard(){const t=newt.value.trim();if(!t)return;cards.push({t:t,d:'',col:0});newt.value='';save();render()}
+function move(ix,d){cards[ix].col+=d;save();render()}
+function del(ix){cards.splice(ix,1);save();render()}
+render();
+</script></body></html>
